@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode Colors */
+    --color-background: #FEFEFE; /* near-white */
+    --color-foreground: #1E293B; /* rich-dark-slate */
+    --color-surface: #F8FAFC; /* subtle-card-background */
+    
+    /* Border and Input Colors */
+    --color-border: #E2E8F0; /* neutral-gray */
+    --color-input: #FFFFFF; /* white */
+    --color-ring: #2563EB; /* professional-blue */
+    
+    /* Card Colors */
+    --color-card: #FFFFFF; /* white */
+    --color-card-foreground: #1E293B; /* rich-dark-slate */
+    
+    /* Popover Colors */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #1E293B; /* rich-dark-slate */
+    
+    /* Muted Colors */
+    --color-muted: #F1F5F9; /* light-slate */
+    --color-muted-foreground: #64748B; /* sophisticated-slate */
+    
+    /* Primary Colors */
+    --color-primary: #2563EB; /* professional-blue */
+    --color-primary-foreground: #FFFFFF; /* white */
+    
+    /* Secondary Colors */
+    --color-secondary: #64748B; /* sophisticated-slate */
+    --color-secondary-foreground: #FFFFFF; /* white */
+    
+    /* Accent Colors */
+    --color-accent: #F59E0B; /* strategic-amber */
+    --color-accent-foreground: #1E293B; /* rich-dark-slate */
+    
+    /* Success Colors */
+    --color-success: #10B981; /* professional-emerald */
+    --color-success-foreground: #FFFFFF; /* white */
+    
+    /* Warning Colors */
+    --color-warning: #F59E0B; /* strategic-amber */
+    --color-warning-foreground: #1E293B; /* rich-dark-slate */
+    
+    /* Error/Destructive Colors */
+    --color-error: #EF4444; /* clear-red */
+    --color-error-foreground: #FFFFFF; /* white */
+    --color-destructive: #EF4444; /* clear-red */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Text Colors */
+    --color-text-primary: #1E293B; /* rich-dark-slate */
+    --color-text-secondary: #64748B; /* sophisticated-slate */
+    
+    /* Shadow Variables */
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-interactive: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+    /* Animation Variables */
+    --animation-fast: 200ms;
+    --animation-normal: 300ms;
+    --animation-slow: 400ms;
+    --animation-slower: 600ms;
+  }
+  
+  /* Dark Mode Colors */
+  .dark {
+    --color-background: #0F172A; /* dark-slate */
+    --color-foreground: #F8FAFC; /* light-slate */
+    --color-surface: #1E293B; /* dark-surface */
+    
+    --color-border: #334155; /* dark-border */
+    --color-input: #1E293B; /* dark-input */
+    --color-ring: #3B82F6; /* bright-blue */
+    
+    --color-card: #1E293B; /* dark-card */
+    --color-card-foreground: #F8FAFC; /* light-foreground */
+    
+    --color-popover: #1E293B; /* dark-popover */
+    --color-popover-foreground: #F8FAFC; /* light-foreground */
+    
+    --color-muted: #334155; /* dark-muted */
+    --color-muted-foreground: #94A3B8; /* light-muted-foreground */
+    
+    --color-primary: #3B82F6; /* bright-blue */
+    --color-primary-foreground: #FFFFFF; /* white */
+    
+    --color-secondary: #64748B; /* slate */
+    --color-secondary-foreground: #F8FAFC; /* light-foreground */
+    
+    --color-accent: #FBBF24; /* bright-amber */
+    --color-accent-foreground: #0F172A; /* dark-foreground */
+    
+    --color-success: #10B981; /* emerald */
+    --color-success-foreground: #FFFFFF; /* white */
+    
+    --color-warning: #FBBF24; /* bright-amber */
+    --color-warning-foreground: #0F172A; /* dark-foreground */
+    
+    --color-error: #EF4444; /* red */
+    --color-error-foreground: #FFFFFF; /* white */
+    --color-destructive: #EF4444; /* red */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    --color-text-primary: #F8FAFC; /* light-text */
+    --color-text-secondary: #94A3B8; /* muted-text */
+    
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-interactive: 0 4px 6px rgba(0, 0, 0, 0.3);
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color var(--animation-normal) ease, color var(--animation-normal) ease;
+  }
+  
+  /* Smooth scrolling for navigation */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Professional elevation system */
+  .elevation-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .elevation-interactive {
+    box-shadow: var(--shadow-interactive);
+  }
+  
+  /* Typography utilities */
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn var(--animation-normal) ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp var(--animation-normal) ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn var(--animation-fast) ease-out;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  /* Shimmer effect for loading states */
+  @keyframes shimmer {
+    0% {
+      background-position: -200px 0;
+    }
+    100% {
+      background-position: calc(200px + 100%) 0;
+    }
+  }
+  
+  .shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  /* Dark mode shimmer */
+  .dark .shimmer {
+    background: linear-gradient(90deg, #334155 25%, #475569 50%, #334155 75%);
+    background-size: 200px 100%;
+  }
+}
