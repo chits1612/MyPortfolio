@@ -242,7 +242,7 @@ const Header = () => {
       {/* Mobile Menu Backdrop */}
       {isMobileMenuOpen && (
         <div 
-          className="fixed inset-0 z-mobile-menu bg-black/20 backdrop-blur-sm md:hidden"
+          className="fixed inset-0  bg-black/20  md:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
